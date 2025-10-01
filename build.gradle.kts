@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    id("application")
 }
 
 repositories {
@@ -20,5 +21,15 @@ tasks.test {
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(21))
+    }
+}
+
+application {
+    mainClass.set("fr.univ_amu.m1info.mars_rover.Main")
+}
+
+tasks.withType<Jar> {
+    manifest {
+        attributes["Main-Class"] = "fr.univ_amu.m1info.mars_rover.Main"
     }
 }
