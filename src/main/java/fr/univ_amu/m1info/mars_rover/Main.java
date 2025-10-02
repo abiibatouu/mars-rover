@@ -4,9 +4,7 @@ import fr.univ_amu.m1info.mars_rover.simulator.MarsRoverService;
 
 import java.nio.file.Path;
 
-/**
- * Entrée CLI minimale: Main <input.yml> <output.yml>
- */
+
 public final class Main {
     public static void main(String[] args) throws Exception {
         if (args.length != 2) {
