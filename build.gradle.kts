@@ -1,8 +1,8 @@
 plugins {
     id("java")
     id("application")
-    id("jacoco")
-    id("org.barfuin.gradle.jacocolog") version "3.1.0"
+    id("jacoco")                                     // + couverture
+    id("org.barfuin.gradle.jacocolog") version "3.1.0" // + log couverture
 }
 
 repositories {
@@ -22,7 +22,7 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
-    finalizedBy(tasks.jacocoTestReport)
+    finalizedBy(tasks.jacocoTestReport) // génère le rapport après les tests
 }
 
 tasks.jacocoTestReport {
@@ -30,9 +30,10 @@ tasks.jacocoTestReport {
 }
 
 java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
-    }
+    // toolchain {
+    //     languageVersion.set(JavaLanguageVersion.of(21))
+    // }
+
 }
 
 application {
